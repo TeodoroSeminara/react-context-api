@@ -1,5 +1,7 @@
 import { NavLink } from "react-router-dom";
 
+import { useBadget } from "./context/BudgetContext";
+
 const links = [
     { path: "/", label: "Home" },
     { path: "/about", label: "Chi siamo" },
@@ -7,6 +9,15 @@ const links = [
 ];
 
 const NavBar = () => {
+
+    const { budgetMode, setBudgetMode } = useBadget()
+
+    const activeBudgetMode = () => {
+        setBudgetMode(!budgetMode)
+    }
+
+    console.log("primo badget", budgetMode);
+
 
     return (
         <nav>
@@ -17,7 +28,10 @@ const NavBar = () => {
                     </li>
                 ))}
             </ul>
-            <button>Attiva BudgetMode</button>
+            <button className="btn-badget"
+                onClick={activeBudgetMode}>
+                {budgetMode ? `Attiva BudgetMode` : `Disattiva BudgetMode`}
+            </button>
         </nav>
     )
 }

@@ -12,23 +12,28 @@ import ProductPage from './pages/ProductsPage'
 import ProductDetails from './pages/ProductDetails'
 import PageNotFound from './pages/PageNotFound'
 
+// importo il budget
+import { BudgetProvider } from './components/context/BudgetContext'
+
 function App() {
 
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<DefaultLayout />}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/product" >
-            <Route index element={<ProductPage />} />
-            <Route path=":id" element={<ProductDetails />} />
+    <BudgetProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<DefaultLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/product" >
+              <Route index element={<ProductPage />} />
+              <Route path=":id" element={<ProductDetails />} />
+            </Route>
+            <Route path="*" element={<PageNotFound />} />
           </Route>
-          <Route path="*" element={<PageNotFound />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+        </Routes>
+      </BrowserRouter>
+    </BudgetProvider>
   )
 }
 export default App
