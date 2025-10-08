@@ -8,7 +8,7 @@ const BudgetProvider = ({ children }) => {
 
     const [budgetMode, setBudgetMode] = useState(false)
 
-    
+
 
     return (
         // creare elemnto context.provider
@@ -24,9 +24,9 @@ const BudgetProvider = ({ children }) => {
     )
 }
 
-const useBadget = () => {
-    const badget = useContext(buttonContext);
-    return badget
+const useBudget = () => {
+    const budget = useContext(buttonContext);
+    return budget
 }
 
-export { BudgetProvider, useBadget }
+export { BudgetProvider, useBudget }

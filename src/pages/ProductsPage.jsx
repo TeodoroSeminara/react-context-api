@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import Products from "../components/Products";
 
 // import context
-import { useBadget } from "../components/context/BudgetContext";
+import { useBudget } from "../components/context/BudgetContext";
 
 export default function ProductPage() {
 
@@ -13,7 +13,6 @@ export default function ProductPage() {
         axios.get("https://fakestoreapi.com/products").then(
             (res) => {
                 setProducts(res.data)
-                console.log(res.data);
             }
         )
     }
@@ -23,19 +22,14 @@ export default function ProductPage() {
     }, [])
 
 
-    const { badgetMode } = useBadget();
+    const { budgetMode } = useBudget();
 
-    const badgetFilter = badgetMode ? products.filter((i) => i.price <= 30) : products
-
-    console.log("badget", badgetMode);
-
-    console.log(badgetFilter);
-
+    const budgetFilter = budgetMode ? products.filter((i) => i.price <= 30) : products
 
     return (
         <>
             <div className="container d-flex flex-wrap gap-3 justify-content-center">
-                {badgetFilter.map((product) => (
+                {budgetFilter.map((product) => (
                     <Products key={product.id}
                         product={product} />
                 ))}
