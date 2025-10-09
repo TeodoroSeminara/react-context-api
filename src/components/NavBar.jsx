@@ -25,7 +25,7 @@ const NavBar = () => {
                     </li>
                 ))}
             </ul>
-            <button className="btn-budget"
+            <button className={budgetMode ? "btn-budget red" : "btn-budget green"}
                 onClick={activeBudgetMode}>
                 {budgetMode ? `Disattiva BudgetMode` : `Attiva BudgetMode`}
             </button>

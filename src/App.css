@@ -50,6 +50,27 @@ nav {
     position: relative;
 }
 
+/* btn */
+.btn-budget {
+    background: none;
+    border: 1px solid currentColor;
+    border-radius: 20px;
+    padding: 5px;
+    cursor: pointer;
+    outline: inherit;
+    width: 170px;
+}
+
+.green {
+    background-color: green;
+}
+
+.red {
+    background-color: red;
+
+}
+
+
 /* Hover */
 .navbar-list li a:hover {
     color: #6bb394;
